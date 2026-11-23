@@ -825,6 +825,22 @@ public abstract class AbstractCraftsNetBuilder<T extends AbstractCraftsNetBuilde
     }
 
     /**
+     * Attempts to freeze this builder if it has not already been frozen.
+     *
+     * @return {@code true} if this builder was successfully frozen;
+     * {@code false} if it was already frozen
+     * @throws IllegalStateException If this builder cannot be frozen
+     */
+    public final boolean tryFreeze() {
+        if (!isFrozen()) {
+            freeze();
+            return true;
+        }
+
+        return false;
+    }
+
+    /**
      * Verifies that this builder has not been frozen.
      * <p>
      * This method is intended to be called before operations that modify
