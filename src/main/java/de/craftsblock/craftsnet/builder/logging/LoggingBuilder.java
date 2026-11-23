@@ -45,11 +45,6 @@ public class LoggingBuilder extends NamespacedBuilder<LoggingBuilder> {
         this.addKnownArgument("rotateError", ArgumentTransformer.longNumber(0, Long.MAX_VALUE));
         this.addKnownArgument("file", ArgumentTransformer.booleanFlag());
         this.addKnownArgument("hideIps", ArgumentTransformer.booleanFlag());
-
-        this.rotate(64);
-        this.rotateError(128);
-        this.file(true);
-        this.hideIps(false);
     }
 
     /**
@@ -94,7 +89,7 @@ public class LoggingBuilder extends NamespacedBuilder<LoggingBuilder> {
      */
     public Long rotate() {
         return Objects.requireNonNull(
-                this.getLong("rotate"),
+                this.getLongOrDefault("rotate", 64L),
                 "No rotate amount found for logging"
         );
     }
@@ -120,7 +115,7 @@ public class LoggingBuilder extends NamespacedBuilder<LoggingBuilder> {
      */
     public Long rotateError() {
         return Objects.requireNonNull(
-                this.getLong("rotateError"),
+                this.getLongOrDefault("rotateError", 128L),
                 "No rotate error amount found for logging"
         );
     }
@@ -143,7 +138,7 @@ public class LoggingBuilder extends NamespacedBuilder<LoggingBuilder> {
      */
     public boolean file() {
         return Objects.requireNonNull(
-                this.getBoolean("file"),
+                this.getBooleanOrDefault("file", true),
                 "No file flag found for logging"
         );
     }
@@ -166,7 +161,7 @@ public class LoggingBuilder extends NamespacedBuilder<LoggingBuilder> {
      */
     public boolean hideIps() {
         return Objects.requireNonNull(
-                this.getBoolean("hideIps"),
+                this.getBooleanOrDefault("hideIps", false),
                 "No hide ips flag found for logging"
         );
     }

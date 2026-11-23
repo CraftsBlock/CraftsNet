@@ -57,7 +57,6 @@ public class AddonSystemBuilder extends NamespacedBuilder<AddonSystemBuilder> {
         this.addKnownArgument("state", ArgumentTransformer.enumType(AddonSystemState.class));
         this.addKnownArgument("in_memory", ArgumentTransformer.notAllowed("In memory addons can't be set via the cli"));
 
-        this.state(AddonSystemState.FULL);
         this.set("in_memory", Collections.synchronizedList(new ArrayList<>()));
     }
 
@@ -141,7 +140,11 @@ public class AddonSystemBuilder extends NamespacedBuilder<AddonSystemBuilder> {
      */
     public @NotNull AddonSystemState state() {
         return Objects.requireNonNull(
-                getEnum("state", AddonSystemState.class),
+                getEnumOrDefault(
+                        "state",
+                        AddonSystemState.class,
+                        AddonSystemState.FULL
+                ),
                 "No state for the addon system found"
         );
     }
@@ -169,11 +172,10 @@ public class AddonSystemBuilder extends NamespacedBuilder<AddonSystemBuilder> {
      */
     @SuppressWarnings("rawtypes")
     public @NotNull Collection<Class> getInMemoryAddons() {
-        return Objects
-                .requireNonNull(
-                        getCollection("in_memory", Class.class),
-                        "No in memory addons present on the builder"
-                );
+        return Objects.requireNonNull(
+                getCollection("in_memory", Class.class),
+                "No in memory addons present on the builder"
+        );
     }
 
     /**

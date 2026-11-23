@@ -93,11 +93,6 @@ public class CraftsNetBuilder extends AbstractCraftsNetBuilder<CraftsNetBuilder>
         this.webSocketServerBuilder = new WebSocketServerBuilder(this);
         this.registerInternalNamespaceAlias("ws", this.webSocketServerBuilder);
 
-        this.debug(false);
-        this.sessionCacheSize(5);
-        this.skipVersionCheck(false);
-        this.tempFilesInPwd(false);
-
         this.set("codeSources", new HashSet<>());
         this.addCodeSource(this.getClass().getProtectionDomain().getCodeSource());
     }
@@ -398,7 +393,7 @@ public class CraftsNetBuilder extends AbstractCraftsNetBuilder<CraftsNetBuilder>
      */
     public boolean debug() {
         return Objects.requireNonNull(
-                this.getBoolean("debug"),
+                this.getBooleanOrDefault("debug", false),
                 "No debug flag found"
         );
     }
@@ -421,7 +416,7 @@ public class CraftsNetBuilder extends AbstractCraftsNetBuilder<CraftsNetBuilder>
      */
     public int sessionCacheSize() {
         return Objects.requireNonNull(
-                this.getInt("sessionCacheSize"),
+                this.getIntOrDefault("sessionCacheSize", 5),
                 "No session cache size found"
         );
     }
@@ -444,7 +439,7 @@ public class CraftsNetBuilder extends AbstractCraftsNetBuilder<CraftsNetBuilder>
      */
     public boolean skipVersionCheck() {
         return Objects.requireNonNull(
-                this.getBoolean("skipVersionCheck"),
+                this.getBooleanOrDefault("skipVersionCheck", false),
                 "No skip version check flag found"
         );
     }
@@ -469,7 +464,7 @@ public class CraftsNetBuilder extends AbstractCraftsNetBuilder<CraftsNetBuilder>
      */
     public boolean tempFilesInPwd() {
         return Objects.requireNonNull(
-                this.getBoolean("tempFilesInPwd"),
+                this.getBooleanOrDefault("tempFilesInPwd", false),
                 "No temp files in pwd flag found"
         );
     }
