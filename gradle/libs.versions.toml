@@ -1,0 +1,68 @@
+[versions]
+# https://repo.craftsblock.de/#/releases/de/craftsblock/craftscore/bom
+craftscore = "3.9.1"
+
+# https://mvnrepository.com/artifact/org.apache.tika/tika-core
+tika = "4.2.0"
+# https://mvnrepository.com/artifact/org.jetbrains/annotations
+annotations = "26.1.0"
+# https://mvnrepository.com/artifact/com.google.code.gson/gson
+gson = "2.15.0"
+# https://mvnrepository.com/artifact/commons-io/commons-io
+commons-io = "2.22.0"
+
+# https://mvnrepository.com/artifact/org.apache.maven.resolver/maven-resolver-api
+maven-resolver = "2.0.26"
+# https://mvnrepository.com/artifact/org.apache.maven.resolver/maven-resolver-transport-http
+maven-resolver-http = "2.0.0-alpha-2"
+# https://mvnrepository.com/artifact/org.apache.maven/maven-resolver-provider
+maven-resolver-provider = "4.0.0-rc-7"
+
+# https://mvnrepository.com/artifact/org.junit/junit-bom
+junit = "6.2.0-M1"
+# https://mvnrepository.com/artifact/org.assertj/assertj-core
+assertj = "4.0.0-M1"
+
+[libraries]
+# CraftsBlock
+craftscore-bom = { module = "de.craftsblock.craftscore:bom", version.ref = "craftscore" }
+craftscore-buffer = { module = "de.craftsblock.craftscore:buffer" }
+craftscore-cache = { module = "de.craftsblock.craftscore:cache" }
+craftscore-event = { module = "de.craftsblock.craftscore:event" }
+craftscore-json = { module = "de.craftsblock.craftscore:json" }
+craftscore-logging = { module = "de.craftsblock.craftscore:logging" }
+craftscore-utils = { module = "de.craftsblock.craftscore:utils" }
+
+# Third party
+tika-core = { module = "org.apache.tika:tika-core", version.ref = "tika" }
+jetbrains-annotations = { module = "org.jetbrains:annotations", version.ref = "annotations" }
+gson = { module = "com.google.code.gson:gson", version.ref = "gson" }
+commons-io = { module = "commons-io:commons-io", version.ref = "commons-io" }
+
+# Maven Resolver
+maven-resolver-api = { module = "org.apache.maven.resolver:maven-resolver-api", version.ref = "maven-resolver" }
+maven-resolver-connector-basic = { module = "org.apache.maven.resolver:maven-resolver-connector-basic", version.ref = "maven-resolver" }
+maven-resolver-impl = { module = "org.apache.maven.resolver:maven-resolver-impl", version.ref = "maven-resolver" }
+maven-resolver-supplier-mvn4 = { module = "org.apache.maven.resolver:maven-resolver-supplier-mvn4", version.ref = "maven-resolver" }
+maven-resolver-transport-file = { module = "org.apache.maven.resolver:maven-resolver-transport-file", version.ref = "maven-resolver" }
+maven-resolver-transport-http = { module = "org.apache.maven.resolver:maven-resolver-transport-http", version.ref = "maven-resolver-http" }
+maven-resolver-util = { module = "org.apache.maven.resolver:maven-resolver-util", version.ref = "maven-resolver" }
+maven-resolver-provider = { module = "org.apache.maven:maven-resolver-provider", version.ref = "maven-resolver-provider" }
+
+# Testing
+junit-bom = { module = "org.junit:junit-bom", version.ref = "junit" }
+junit-jupiter = { module = "org.junit.jupiter:junit-jupiter" }
+junit-jupiter-api = { module = "org.junit.jupiter:junit-jupiter-api" }
+junit-platform-launcher = { module = "org.junit.platform:junit-platform-launcher" }
+assertj-core = { module = "org.assertj:assertj-core", version.ref = "assertj" }
+
+[bundles]
+maven-resolver = [
+    "maven-resolver-api",
+    "maven-resolver-connector-basic",
+    "maven-resolver-impl",
+    "maven-resolver-supplier-mvn4",
+    "maven-resolver-transport-file",
+    "maven-resolver-transport-http",
+    "maven-resolver-util",
+]
