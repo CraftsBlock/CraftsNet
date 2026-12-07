@@ -33,9 +33,9 @@ import de.craftsblock.craftsnet.events.sockets.message.IncomingSocketMessageEven
 import de.craftsblock.craftsnet.events.sockets.message.OutgoingSocketMessageEvent;
 import de.craftsblock.craftsnet.events.sockets.message.ReceivedPingMessageEvent;
 import de.craftsblock.craftsnet.events.sockets.message.ReceivedPongMessageEvent;
-import de.craftsblock.craftsnet.logging.Logger;
 import de.craftsblock.craftsnet.utils.reflection.ReflectionUtils;
 import de.craftsblock.craftsnet.utils.reflection.TypeUtils;
+import de.craftsblock.logging.Logger;
 import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -595,8 +595,8 @@ public class WebSocketClient implements Runnable, RequireAble {
                 "error.message", "An unexpected exception happened whilst processing your message!"
         );
 
-        if (craftsNet.getLogStream() != null) {
-            long errorID = craftsNet.getLogStream().createErrorLog(t, this.scheme.getName(), path == null ? "" : path);
+        if (craftsNet.getErrorFileCreator() != null) {
+            long errorID = craftsNet.getErrorFileCreator().create(t, this.scheme.getName(), path == null ? "" : path);
             logger.error("Error: %s", t, errorID);
             message.set("error.identifier", errorID);
         } else {

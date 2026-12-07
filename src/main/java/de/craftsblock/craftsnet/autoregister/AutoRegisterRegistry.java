@@ -4,7 +4,6 @@ import de.craftsblock.craftsnet.CraftsNet;
 import de.craftsblock.craftsnet.addon.meta.Startup;
 import de.craftsblock.craftsnet.autoregister.builtin.MiddlewareAutoRegisterHandler;
 import de.craftsblock.craftsnet.autoregister.builtin.addons.ServiceLoaderAutoRegisterHandler;
-import de.craftsblock.craftsnet.autoregister.builtin.cli.LogStreamMutatorAutoRegisterHandler;
 import de.craftsblock.craftsnet.autoregister.builtin.events.ListenerAutoRegisterHandler;
 import de.craftsblock.craftsnet.autoregister.builtin.http.BodyAutoRegisterHandler;
 import de.craftsblock.craftsnet.autoregister.builtin.http.HandlerAutoRegisterHandler;
@@ -19,7 +18,6 @@ import de.craftsblock.craftsnet.autoregister.meta.AutoRegisterInfo;
 import de.craftsblock.craftsnet.utils.reflection.ReflectionUtils;
 import de.craftsblock.craftsnet.utils.reflection.TypeUtils;
 
-import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import java.util.List;
 import java.util.Map;
@@ -58,8 +56,6 @@ public class AutoRegisterRegistry {
         register(new HandlerAutoRegisterHandler(craftsNet));
         register(new ListenerAutoRegisterHandler(craftsNet));
         register(new MiddlewareAutoRegisterHandler(craftsNet));
-
-        register(new LogStreamMutatorAutoRegisterHandler(craftsNet));
 
         register(new ServiceLoaderAutoRegisterHandler(craftsNet));
 

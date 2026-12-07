@@ -3,7 +3,7 @@ package de.craftsblock.craftsnet.addon.artifacts;
 import de.craftsblock.craftsnet.CraftsNet;
 import de.craftsblock.craftsnet.addon.loaders.AddonLoader;
 import de.craftsblock.craftsnet.addon.meta.RegisteredService;
-import de.craftsblock.craftsnet.logging.Logger;
+import de.craftsblock.logging.Logger;
 import org.apache.maven.repository.internal.artifact.FatArtifactTraverser;
 import org.apache.maven.repository.internal.type.DefaultTypeProvider;
 import org.eclipse.aether.RepositorySystem;

@@ -5,7 +5,7 @@ import de.craftsblock.craftsnet.api.http.WebServer;
 import de.craftsblock.craftsnet.api.websocket.WebSocketServer;
 import de.craftsblock.craftsnet.builder.server.ServerBuilder;
 import de.craftsblock.craftsnet.builder.server.ServerState;
-import de.craftsblock.craftsnet.logging.Logger;
+import de.craftsblock.logging.Logger;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.Collection;

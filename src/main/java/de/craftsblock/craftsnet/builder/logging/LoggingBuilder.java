@@ -3,7 +3,7 @@ package de.craftsblock.craftsnet.builder.logging;
 import de.craftsblock.craftsnet.builder.ArgumentTransformer;
 import de.craftsblock.craftsnet.builder.CraftsNetBuilder;
 import de.craftsblock.craftsnet.builder.NamespacedBuilder;
-import de.craftsblock.craftsnet.logging.Logger;
+import de.craftsblock.logging.Logger;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Range;
 
@@ -41,8 +41,8 @@ public class LoggingBuilder extends NamespacedBuilder<LoggingBuilder> {
         this.acquire(this);
 
         this.addKnownArgument("logger", ArgumentTransformer.classInstance(Logger.class));
-        this.addKnownArgument("rotate", ArgumentTransformer.longNumber(0, Long.MAX_VALUE));
-        this.addKnownArgument("rotateError", ArgumentTransformer.longNumber(0, Long.MAX_VALUE));
+        this.addKnownArgument("rotate", ArgumentTransformer.integerNumber(0, Integer.MAX_VALUE));
+        this.addKnownArgument("rotateError", ArgumentTransformer.integerNumber(0, Integer.MAX_VALUE));
         this.addKnownArgument("file", ArgumentTransformer.booleanFlag());
         this.addKnownArgument("hideIps", ArgumentTransformer.booleanFlag());
     }
@@ -73,11 +73,11 @@ public class LoggingBuilder extends NamespacedBuilder<LoggingBuilder> {
      * <p>
      * A value of {@code 0} can be used to disable the rotation setting.
      *
-     * @param rotate the configured rotation value, between {@code 0} and {@link Long#MAX_VALUE}
+     * @param rotate the configured rotation value, between {@code 0} and {@link Integer#MAX_VALUE}
      * @return this builder instance for method chaining
      */
-    public LoggingBuilder rotate(@Range(from = 0, to = Long.MAX_VALUE) long rotate) {
-        ArgumentTransformer.validatedNumber(rotate, 0, Long.MAX_VALUE);
+    public LoggingBuilder rotate(@Range(from = 0, to = Integer.MAX_VALUE) int rotate) {
+        ArgumentTransformer.validatedNumber(rotate, 0, Integer.MAX_VALUE);
         return this.set("rotate", rotate);
     }
 
@@ -87,9 +87,9 @@ public class LoggingBuilder extends NamespacedBuilder<LoggingBuilder> {
      * @return the configured rotation value
      * @throws NullPointerException if no rotation value is configured
      */
-    public Long rotate() {
+    public int rotate() {
         return Objects.requireNonNull(
-                this.getLongOrDefault("rotate", 64L),
+                this.getIntOrDefault("rotate", 64),
                 "No rotate amount found for logging"
         );
     }
@@ -99,11 +99,11 @@ public class LoggingBuilder extends NamespacedBuilder<LoggingBuilder> {
      * <p>
      * A value of {@code 0} can be used to disable the rotation setting.
      *
-     * @param rotate the configured rotation value, between {@code 0} and {@link Long#MAX_VALUE}
+     * @param rotate the configured rotation value, between {@code 0} and {@link Integer#MAX_VALUE}
      * @return this builder instance for method chaining
      */
-    public LoggingBuilder rotateError(@Range(from = 0, to = Long.MAX_VALUE) long rotate) {
-        ArgumentTransformer.validatedNumber(rotate, 0, Long.MAX_VALUE);
+    public LoggingBuilder rotateError(@Range(from = 0, to = Integer.MAX_VALUE) int rotate) {
+        ArgumentTransformer.validatedNumber(rotate, 0, Integer.MAX_VALUE);
         return this.set("rotateError", rotate);
     }
 
@@ -113,9 +113,9 @@ public class LoggingBuilder extends NamespacedBuilder<LoggingBuilder> {
      * @return the configured rotation value
      * @throws NullPointerException if no rotation value is configured
      */
-    public Long rotateError() {
+    public int rotateError() {
         return Objects.requireNonNull(
-                this.getLongOrDefault("rotateError", 128L),
+                this.getIntOrDefault("rotateError", 128),
                 "No rotate error amount found for logging"
         );
     }

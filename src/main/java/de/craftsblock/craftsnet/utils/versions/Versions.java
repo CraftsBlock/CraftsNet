@@ -3,7 +3,7 @@ package de.craftsblock.craftsnet.utils.versions;
 import de.craftsblock.craftscore.json.Json;
 import de.craftsblock.craftscore.json.JsonParser;
 import de.craftsblock.craftsnet.CraftsNet;
-import de.craftsblock.craftsnet.logging.Logger;
+import de.craftsblock.logging.Logger;
 
 import java.net.URL;
 import java.nio.charset.StandardCharsets;

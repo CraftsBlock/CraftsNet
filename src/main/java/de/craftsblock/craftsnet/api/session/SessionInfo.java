@@ -7,8 +7,8 @@ import de.craftsblock.craftsnet.api.http.Request;
 import de.craftsblock.craftsnet.api.http.cookies.Cookie;
 import de.craftsblock.craftsnet.api.http.cookies.SameSite;
 import de.craftsblock.craftsnet.api.websocket.SocketExchange;
-import de.craftsblock.craftsnet.logging.Logger;
 import de.craftsblock.craftsnet.utils.PassphraseUtils;
+import de.craftsblock.logging.Logger;
 import org.jetbrains.annotations.Nullable;
 
 /**

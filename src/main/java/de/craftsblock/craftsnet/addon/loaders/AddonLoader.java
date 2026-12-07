@@ -16,8 +16,8 @@ import de.craftsblock.craftsnet.autoregister.loaders.AutoRegisterLoader;
 import de.craftsblock.craftsnet.autoregister.meta.AutoRegisterInfo;
 import de.craftsblock.craftsnet.builder.addon.AddonBuilder;
 import de.craftsblock.craftsnet.events.addons.AllAddonsLoadedEvent;
-import de.craftsblock.craftsnet.logging.Logger;
 import de.craftsblock.craftsnet.utils.reflection.ReflectionUtils;
+import de.craftsblock.logging.Logger;
 
 import java.io.*;
 import java.net.URI;

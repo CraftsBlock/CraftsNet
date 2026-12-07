@@ -21,15 +21,15 @@ import de.craftsblock.craftsnet.api.transformers.TransformerPerformer;
 import de.craftsblock.craftsnet.api.utils.Context;
 import de.craftsblock.craftsnet.api.utils.ProtocolVersion;
 import de.craftsblock.craftsnet.api.utils.Scheme;
-import de.craftsblock.craftsnet.builder.server.WebServerBuilder;
 import de.craftsblock.craftsnet.builder.server.ServerTrust;
+import de.craftsblock.craftsnet.builder.server.WebServerBuilder;
 import de.craftsblock.craftsnet.events.requests.PostRequestEvent;
 import de.craftsblock.craftsnet.events.requests.PreRequestEvent;
 import de.craftsblock.craftsnet.events.requests.routes.RouteRequestEvent;
 import de.craftsblock.craftsnet.events.requests.shares.ShareFileLoadedEvent;
 import de.craftsblock.craftsnet.events.requests.shares.ShareRequestEvent;
-import de.craftsblock.craftsnet.logging.Logger;
 import de.craftsblock.craftsnet.utils.reflection.ReflectionUtils;
+import de.craftsblock.logging.Logger;
 
 import java.io.IOException;
 import java.io.OutputStream;
@@ -236,8 +236,8 @@ public class WebHandler implements HttpHandler {
         }
 
         Long errorID;
-        if (craftsNet.getLogStream() != null) {
-            errorID = craftsNet.getLogStream().createErrorLog(t, this.scheme.getName(), url);
+        if (craftsNet.getErrorFileCreator() != null) {
+            errorID = craftsNet.getErrorFileCreator().create(t, this.scheme.getName(), url);
             logger.error("Error: %s", t, errorID);
         } else {
             errorID = null;

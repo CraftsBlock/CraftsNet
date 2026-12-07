@@ -27,12 +27,14 @@ import de.craftsblock.craftsnet.builder.logging.LoggingBuilder;
 import de.craftsblock.craftsnet.builder.server.ServerState;
 import de.craftsblock.craftsnet.builder.server.WebServerBuilder;
 import de.craftsblock.craftsnet.builder.server.WebSocketServerBuilder;
-import de.craftsblock.craftsnet.logging.Logger;
-import de.craftsblock.craftsnet.logging.impl.LoggerImpl;
-import de.craftsblock.craftsnet.logging.mutate.LogStream;
+import de.craftsblock.craftsnet.logging.ErrorFileCreator;
+import de.craftsblock.craftsnet.logging.IpAddressMaskingMutator;
 import de.craftsblock.craftsnet.utils.FileHelper;
 import de.craftsblock.craftsnet.utils.reflection.ReflectionUtils;
 import de.craftsblock.craftsnet.utils.versions.Versions;
+import de.craftsblock.logging.AsyncLogger;
+import de.craftsblock.logging.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.io.IOException;
 import java.net.URISyntaxException;
@@ -58,13 +60,14 @@ public class CraftsNet {
      * The current version of CraftsNet.
      */
     public static final String inlineAbleVersion = "4.0.0-beta4";
+    private static final org.slf4j.Logger log = LoggerFactory.getLogger(CraftsNet.class);
 
     private static CraftsNet instance;
 
     // Local instance
     private CraftsNetBuilder builder;
     private Logger logger;
-    private LogStream logStream;
+    private ErrorFileCreator errorFileCreator;
     private FileHelper fileHelper;
 
     // Threads
@@ -142,8 +145,8 @@ public class CraftsNet {
         logger.debug("Changing the default uncaught exception handler");
         this.oldDefaultUncaughtExceptionHandler = Thread.getDefaultUncaughtExceptionHandler();
         Thread.setDefaultUncaughtExceptionHandler((t, e) -> {
-            if (logStream != null) {
-                long identifier = logStream.createErrorLog(e);
+            if (errorFileCreator != null) {
+                long identifier = errorFileCreator.create(e);
                 logger.error("Throwable: %s", e, identifier);
                 return;
             }
@@ -213,11 +216,18 @@ public class CraftsNet {
 
             this.logger = builder.logger();
             if (this.logger == null) {
-                this.logger = new LoggerImpl(builder.getRoot().debug());
+                this.logger = AsyncLogger.newBuilder()
+                        .debug(getBuilder().debug())
+                        .fileLogging(builder.file())
+                        .maxLogFiles(builder.rotate())
+                        .build();
+            } else {
+                this.logger.setDebug(getBuilder().debug());
             }
 
-            this.logStream = new LogStream(this, builder.file(), builder.rotate(), builder.rotateError());
-            this.logStream.start();
+            this.logger.registerMutator(new IpAddressMaskingMutator());
+
+            this.errorFileCreator = new ErrorFileCreator(this, builder.rotateError());
         };
     }
 
@@ -338,12 +348,6 @@ public class CraftsNet {
             Thread.setDefaultUncaughtExceptionHandler(this.oldDefaultUncaughtExceptionHandler);
         }
 
-        if (this.logStream != null) {
-            logger.info("Disconnecting the file logger");
-            this.logStream.stop();
-            this.logStream = null;
-        }
-
         try {
             if (this.shutdownThread != null) {
                 logger.info("Removing jvm shutdown hook");
@@ -354,6 +358,8 @@ public class CraftsNet {
         }
 
         logger.info("CraftsNet has been shutdown");
+        logger.close();
+
         started = false;
         instance = null;
     }
@@ -500,12 +506,12 @@ public class CraftsNet {
     }
 
     /**
-     * Retrieves the {@link LogStream} instance for advanced log creation.
+     * Retrieves the {@link ErrorFileCreator} instance for error log creation.
      *
-     * @return The {@link LogStream} instance.
+     * @return The {@link ErrorFileCreator} instance.
      */
-    public LogStream getLogStream() {
-        return logStream;
+    public ErrorFileCreator getErrorFileCreator() {
+        return errorFileCreator;
     }
 
     /**

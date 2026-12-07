@@ -4,7 +4,7 @@ import de.craftsblock.craftsnet.CraftsNet;
 import de.craftsblock.craftsnet.addon.loaders.AddonLoader;
 import de.craftsblock.craftsnet.addon.meta.AddonConfiguration;
 import de.craftsblock.craftsnet.events.addons.AllAddonsDisabledEvent;
-import de.craftsblock.craftsnet.logging.Logger;
+import de.craftsblock.logging.Logger;
 import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -121,6 +121,8 @@ public final class AddonManager {
             addons.values().forEach(addon -> {
                 logger.info("Disabling addon %s", addon.getName());
                 addon.onDisable();
+
+                addon.getLogger().close();
             });
 
             addons.clear();
@@ -149,6 +151,8 @@ public final class AddonManager {
         synchronized (addons) {
             addon.onDisable();
             addons.remove(getComparableName(addon.getName()));
+
+            addon.getLogger().close();
         }
     }
 

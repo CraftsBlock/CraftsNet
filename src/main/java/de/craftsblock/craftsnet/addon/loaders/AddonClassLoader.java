@@ -2,10 +2,9 @@ package de.craftsblock.craftsnet.addon.loaders;
 
 import de.craftsblock.craftscore.json.Json;
 import de.craftsblock.craftsnet.CraftsNet;
-import de.craftsblock.craftsnet.addon.Addon;
 import de.craftsblock.craftsnet.addon.meta.AddonConfiguration;
-import de.craftsblock.craftsnet.logging.Logger;
 import de.craftsblock.craftsnet.utils.reflection.ReflectionUtils;
+import de.craftsblock.logging.Logger;
 import org.jetbrains.annotations.ApiStatus;
 
 import java.util.*;

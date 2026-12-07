@@ -17,10 +17,10 @@ import de.craftsblock.craftsnet.api.websocket.codec.WebSocketSafeTypeEncoder;
 import de.craftsblock.craftsnet.api.websocket.extensions.WebSocketExtensionRegistry;
 import de.craftsblock.craftsnet.autoregister.AutoRegisterRegistry;
 import de.craftsblock.craftsnet.builder.addon.AddonBuilder;
-import de.craftsblock.craftsnet.logging.Logger;
-import de.craftsblock.craftsnet.logging.mutate.LogStream;
+import de.craftsblock.craftsnet.logging.ErrorFileCreator;
 import de.craftsblock.craftsnet.utils.FileHelper;
 import de.craftsblock.craftsnet.utils.reflection.ReflectionUtils;
+import de.craftsblock.logging.Logger;
 
 import java.io.File;
 import java.io.IOException;
@@ -187,13 +187,13 @@ public abstract class Addon {
     }
 
     /**
-     * Get the {@link LogStream} instance used by the addon.
+     * Get the {@link ErrorFileCreator} instance used by the addon.
      * This method is marked as final to prevent subclasses from modifying it directly.
      *
-     * @return The {@link LogStream} instance used by the addon.
+     * @return The {@link ErrorFileCreator} instance used by the addon.
      */
-    public final LogStream getLogStream() {
-        return craftsNet.getLogStream();
+    public final ErrorFileCreator getErrorFileCreator() {
+        return craftsNet.getErrorFileCreator();
     }
 
     /**
