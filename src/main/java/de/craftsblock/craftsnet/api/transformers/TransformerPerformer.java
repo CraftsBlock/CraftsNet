@@ -36,7 +36,7 @@ import static de.craftsblock.craftsnet.utils.Utils.getGroupNames;
  */
 public class TransformerPerformer {
 
-    private final Logger logger;
+    private final Logger<?> logger;
 
     private final DoubleKeyedLruCache<Class<? extends Transformable<?, ?>>, Object, Object> transformerCache = new DoubleKeyedLruCache<>(10);
     private final List<String> groupNames = new ArrayList<>();

@@ -28,12 +28,12 @@ import de.craftsblock.craftsnet.events.requests.PreRequestEvent;
 import de.craftsblock.craftsnet.events.requests.routes.RouteRequestEvent;
 import de.craftsblock.craftsnet.events.requests.shares.ShareFileLoadedEvent;
 import de.craftsblock.craftsnet.events.requests.shares.ShareRequestEvent;
+import de.craftsblock.craftsnet.logging.IpLogValue;
 import de.craftsblock.craftsnet.utils.reflection.ReflectionUtils;
 import de.craftsblock.logging.Logger;
 
 import java.io.IOException;
 import java.io.OutputStream;
-import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
@@ -60,7 +60,7 @@ public class WebHandler implements HttpHandler {
     private final WebServer webServer;
     private final CraftsNet craftsNet;
 
-    private final Logger logger;
+    private final Logger<?> logger;
     private final RouteRegistry registry;
 
     private final Scheme scheme;
@@ -303,9 +303,8 @@ public class WebHandler implements HttpHandler {
      * @return A {@link Map.Entry} where the first {@link Boolean} indicates if a route or share
      * was found (true if found, false otherwise), and the second {@link Boolean} indicates
      * if it was a shared file (true if so, false otherwise).
-     * @throws Exception If any error occurs during the handling of the exchange.
      */
-    private Map.Entry<Boolean, Boolean> handle(Exchange exchange) throws Exception {
+    private Map.Entry<Boolean, Boolean> handle(Exchange exchange) {
         Request request = exchange.request();
         Response response = exchange.response();
 
@@ -338,7 +337,7 @@ public class WebHandler implements HttpHandler {
 
         // If no matching route or share is found, respond with an error message and log the failed request
         respondWithError(response, 404, "Path do not match any API endpoint!");
-        logger.info(MESSAGE_FORMAT_REQUEST_ERROR, httpMethod.toString(), url, request.getIp(), "NOT FOUND");
+        logger.info(MESSAGE_FORMAT_REQUEST_ERROR, httpMethod.toString(), url, IpLogValue.of(request.getIp()), "NOT FOUND");
         return Map.entry(false, false);
     }
 
@@ -346,11 +345,8 @@ public class WebHandler implements HttpHandler {
      * Handles route-specific requests by delegating to the appropriate route handler.
      *
      * @param exchange The {@link Exchange} representing the request.
-     * @throws IOException               If an I/O error occurs during request processing.
-     * @throws InvocationTargetException If an error occurs while invoking the route handler.
-     * @throws IllegalAccessException    If the route handler cannot be accessed.
      */
-    private boolean handleRoute(Exchange exchange) throws Exception {
+    private boolean handleRoute(Exchange exchange) {
         Request request = exchange.request();
         Response response = exchange.response();
 
@@ -374,10 +370,10 @@ public class WebHandler implements HttpHandler {
         craftsNet.getListenerRegistry().call(event);
         if (event.isCancelled()) {
             String cancelReason = event.hasCancelReason() ? event.getCancelReason() : "ABORTED";
-            logger.info(MESSAGE_FORMAT_REQUEST_ERROR, requestMethod, url, ip, cancelReason);
+            logger.info(MESSAGE_FORMAT_REQUEST_ERROR, requestMethod, url, IpLogValue.of(ip), cancelReason);
             return true;
         }
-        logger.info(MESSAGE_FORMAT_REQUEST, requestMethod, url, ip);
+        logger.info(MESSAGE_FORMAT_REQUEST, requestMethod, url, IpLogValue.of(ip));
 
         // Create a transformer performer which handles all transformers
         TransformerPerformer transformerPerformer = new TransformerPerformer(this.craftsNet, 1, e -> {
@@ -486,12 +482,12 @@ public class WebHandler implements HttpHandler {
         craftsNet.getListenerRegistry().call(event);
         if (event.isCancelled()) {
             String cancelReason = event.hasCancelReason() ? event.getCancelReason() : "SHARE ABORTED";
-            logger.info(MESSAGE_FORMAT_REQUEST_ERROR, httpMethod, url, ip, cancelReason);
+            logger.info(MESSAGE_FORMAT_REQUEST_ERROR, httpMethod, url, IpLogValue.of(ip), cancelReason);
             return;
         }
 
         String path = event.getFilePath();
-        logger.info(MESSAGE_FORMAT_REQUEST + " \u001b[38;5;205m[SHARED]", httpMethod, url, ip);
+        logger.info(MESSAGE_FORMAT_REQUEST + " \u001b[38;5;205m[SHARED]", httpMethod, url, IpLogValue.of(ip));
 
         try {
             Path root = folder.toRealPath();

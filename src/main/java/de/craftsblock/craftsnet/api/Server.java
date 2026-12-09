@@ -213,7 +213,7 @@ public abstract class Server<B extends ServerBuilder<B>> {
      *
      * @return The {@link Logger} used by the owning CraftsNet instance.
      */
-    public Logger getLogger() {
+    public Logger<?> getLogger() {
         return this.craftsNet.getLogger();
     }
 

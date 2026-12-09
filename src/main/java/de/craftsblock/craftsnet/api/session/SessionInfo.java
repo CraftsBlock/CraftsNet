@@ -52,7 +52,7 @@ public class SessionInfo {
     private final Session session;
 
     private CraftsNet craftsNet;
-    private Logger logger;
+    private Logger<?> logger;
     private String sessionID = null;
     private boolean persistent = false;
 
@@ -214,7 +214,7 @@ public class SessionInfo {
      *
      * @return the {@link Logger} instance or {@code null} if not available.
      */
-    public Logger getLogger() {
+    public Logger<?> getLogger() {
         return logger;
     }
 

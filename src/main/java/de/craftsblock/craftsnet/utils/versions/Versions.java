@@ -82,7 +82,7 @@ public class Versions {
      * @param craftsNet The current {@link CraftsNet} instance.
      */
     public static void verbalCheckCraftsNet(CraftsNet craftsNet) {
-        Logger logger = craftsNet.getLogger();
+        Logger<?> logger = craftsNet.getLogger();
         if (!CraftsNet.inlineAbleVersion.matches("^\\d+(?:[.-]\\d+)*$")) {
             logger.warning("No version check supported for experimental versions");
             logger.info("You are using the version " + CraftsNet.inlineAbleVersion);

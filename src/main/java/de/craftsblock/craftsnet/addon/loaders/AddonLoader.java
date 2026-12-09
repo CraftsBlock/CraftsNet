@@ -46,7 +46,7 @@ public final class AddonLoader {
 
     private final Stack<Path> addons = new Stack<>();
     private final CraftsNet craftsNet;
-    private final Logger logger;
+    private final Logger<?> logger;
 
     /**
      * Constructs a new instance of an addon loader
@@ -115,7 +115,7 @@ public final class AddonLoader {
      * @throws IOException if there is an I/O error while loading the addons.
      */
     public Collection<AddonConfiguration> load() throws IOException {
-        Logger logger = craftsNet.getLogger();
+        Logger<?> logger = craftsNet.getLogger();
         ArtifactLoader artifactLoader = new ArtifactLoader();
         HashMap<String, AddonConfiguration> configurations = new HashMap<>();
 

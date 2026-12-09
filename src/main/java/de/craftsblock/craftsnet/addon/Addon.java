@@ -58,7 +58,7 @@ public abstract class Addon {
     private AddonMeta meta;
 
     private AddonClassLoader classLoader;
-    private Logger logger;
+    private Logger<?> logger;
 
     /**
      * Called when the addon is being loaded.
@@ -286,7 +286,7 @@ public abstract class Addon {
      *
      * @return The logger instance used by the addon.
      */
-    public Logger getLogger() {
+    public Logger<?> getLogger() {
         return logger;
     }
 

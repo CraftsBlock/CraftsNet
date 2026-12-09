@@ -54,7 +54,7 @@ public class LoggingBuilder extends NamespacedBuilder<LoggingBuilder> {
      * @return this builder instance for method chaining
      * @throws NullPointerException if {@code logger} is {@code null}
      */
-    public LoggingBuilder logger(@NotNull Logger logger) {
+    public LoggingBuilder logger(@NotNull Logger<?> logger) {
         return this.set("logger", logger);
     }
 
@@ -64,7 +64,7 @@ public class LoggingBuilder extends NamespacedBuilder<LoggingBuilder> {
      * @return the configured logger, or {@code null} if no logger has been configured
      * @see Logger
      */
-    public Logger logger() {
+    public Logger<?> logger() {
         return this.getTyped("logger", Logger.class);
     }
 

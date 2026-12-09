@@ -114,7 +114,7 @@ public class WebSocketClient implements Runnable, RequireAble {
     private final Object writerLock = new Object();
 
     private final CraftsNet craftsNet;
-    private final Logger logger;
+    private final Logger<?> logger;
 
     private boolean active = false;
     private boolean connected = false;

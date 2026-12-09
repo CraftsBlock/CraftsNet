@@ -168,7 +168,7 @@ public final class ArtifactLoader {
      */
     public URL[] loadLibraries(CraftsNet craftsNet, AddonLoader addonLoader, Collection<RegisteredService> services,
                                String addon, String... libraries) {
-        Logger logger = craftsNet.getLogger();
+        Logger<?> logger = craftsNet.getLogger();
         logger.debug("Loading %s libraries for %s...", libraries.length, addon);
         List<Dependency> dependencies = new ArrayList<>();
         for (String library : libraries) {
@@ -193,7 +193,7 @@ public final class ArtifactLoader {
      * @param dependency  The {@link Dependency dependency} to resolve.
      * @return The resolved array of {@link URL urls}.
      */
-    private URL[] resolveDependency(Logger logger, AddonLoader addonLoader, Collection<RegisteredService> services,
+    private URL[] resolveDependency(Logger<?> logger, AddonLoader addonLoader, Collection<RegisteredService> services,
                                     String addon, Dependency dependency) {
         DependencyResult result;
         try {

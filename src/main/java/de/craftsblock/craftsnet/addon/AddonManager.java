@@ -33,7 +33,7 @@ public final class AddonManager {
     private final long start = System.currentTimeMillis();
 
     private final CraftsNet craftsNet;
-    private final Logger logger;
+    private final Logger<?> logger;
     private final Map<String, Addon> addons = new HashMap<>();
 
     private final AddonLoader addonLoader;

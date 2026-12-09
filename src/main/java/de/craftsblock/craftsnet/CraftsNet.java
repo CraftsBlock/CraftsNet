@@ -32,8 +32,11 @@ import de.craftsblock.craftsnet.logging.IpAddressMaskingMutator;
 import de.craftsblock.craftsnet.utils.FileHelper;
 import de.craftsblock.craftsnet.utils.reflection.ReflectionUtils;
 import de.craftsblock.craftsnet.utils.versions.Versions;
-import de.craftsblock.logging.AsyncLogger;
 import de.craftsblock.logging.Logger;
+import de.craftsblock.logging.LoggerBuilder;
+import de.craftsblock.logging.adapter.ConsoleLogAdapter;
+import de.craftsblock.logging.adapter.FileLogAdapter;
+import de.craftsblock.logging.impl.AsyncLogger;
 import org.slf4j.LoggerFactory;
 
 import java.io.IOException;
@@ -66,7 +69,7 @@ public class CraftsNet {
 
     // Local instance
     private CraftsNetBuilder builder;
-    private Logger logger;
+    private Logger<?> logger;
     private ErrorFileCreator errorFileCreator;
     private FileHelper fileHelper;
 
@@ -123,7 +126,7 @@ public class CraftsNet {
         builder.logging(this.setupLogging());
 
         if (instance != null) {
-            for (Logger log : new Logger[]{logger, instance.logger}) {
+            for (Logger<?> log : new Logger[]{logger, instance.logger}) {
                 log.warning("Detected another instance of CraftsNet in the jvm!");
                 log.warning("This may cause some errors.");
             }
@@ -216,11 +219,20 @@ public class CraftsNet {
 
             this.logger = builder.logger();
             if (this.logger == null) {
-                this.logger = AsyncLogger.newBuilder()
-                        .debug(getBuilder().debug())
-                        .fileLogging(builder.file())
-                        .maxLogFiles(builder.rotate())
-                        .build();
+                LoggerBuilder<AsyncLogger> loggerBuilder = AsyncLogger.newBuilder()
+                        .clearLogAdapters()
+                        .logAdapter(new ConsoleLogAdapter())
+                        .debug(builder.getRoot().debug());
+
+                if (builder.file()) {
+                    try {
+                        loggerBuilder.logAdapter(new FileLogAdapter(Path.of("logs"), builder.rotate()));
+                    } catch (IOException e) {
+                        throw new RuntimeException("Failed to create file log adapter", e);
+                    }
+                }
+
+                this.logger = loggerBuilder.build();
             } else {
                 this.logger.setDebug(getBuilder().debug());
             }
@@ -501,7 +513,7 @@ public class CraftsNet {
      *
      * @return The logger instance.
      */
-    public Logger getLogger() {
+    public Logger<?> getLogger() {
         return logger;
     }
 

@@ -26,7 +26,7 @@ public final class AddonClassLoader extends CraftsNetUrlClassLoader<AddonClassLo
 
     private static final Set<AddonClassLoader> addonLoaders = new CopyOnWriteArraySet<>();
 
-    private final Logger logger;
+    private final Logger<?> logger;
 
     private final Set<AddonConfiguration> ignoreNotDepended = new HashSet<>();
 
