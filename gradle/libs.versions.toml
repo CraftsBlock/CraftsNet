@@ -3,7 +3,7 @@
 craftscore = "3.9.2"
 
 # https://mvnrepository.com/artifact/org.apache.tika/tika-core
-tika = "4.2.0"
+tika = "4.3.0"
 # https://mvnrepository.com/artifact/org.jetbrains/annotations
 annotations = "26.1.0"
 # https://mvnrepository.com/artifact/com.google.code.gson/gson
