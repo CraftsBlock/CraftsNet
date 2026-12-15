@@ -12,7 +12,7 @@ gson = "2.15.0"
 commons-io = "2.22.0"
 
 # https://mvnrepository.com/artifact/org.apache.maven.resolver/maven-resolver-api
-maven-resolver = "2.0.26"
+maven-resolver = "2.0.27"
 # https://mvnrepository.com/artifact/org.apache.maven.resolver/maven-resolver-transport-http
 maven-resolver-http = "2.0.0-alpha-2"
 # https://mvnrepository.com/artifact/org.apache.maven/maven-resolver-provider
