@@ -612,11 +612,13 @@ public class WebSocketClient implements Runnable, RequireAble {
                             "Client-ID", this.exchange.id().toString()
                     )
             );
-            logger.error("Error in client %s (Identifier: %s)", t, id, errorID);
+            logger.error("Error in client %s (Identifier: %s)", id, errorID);
             message.set("error.identifier", errorID);
         } else {
-            logger.error("Error in client %s", t, id);
+            logger.error("Error in client %s", id);
         }
+
+        logger.error(t);
 
         if (isConnected() && isActive()) {
             sendMessage(message);

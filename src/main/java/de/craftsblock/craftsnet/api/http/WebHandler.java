@@ -245,11 +245,13 @@ public class WebHandler implements HttpHandler {
                     url,
                     Map.of("Request-ID", id.toString())
             );
-            logger.error("Error in request %s (Identifier: %s)", t, id, errorID);
+            logger.error("Error in request %s (Identifier: %s)", id, errorID);
         } else {
             errorID = null;
-            logger.error("Error in request %s", t, id);
+            logger.error("Error in request %s", id);
         }
+
+        logger.error(t);
 
         responder.accept(
                 Json.empty()
