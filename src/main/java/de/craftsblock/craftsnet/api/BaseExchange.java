@@ -5,6 +5,8 @@ import de.craftsblock.craftsnet.api.utils.Context;
 import de.craftsblock.craftsnet.api.utils.ProtocolVersion;
 import de.craftsblock.craftsnet.api.utils.Scheme;
 
+import java.util.UUID;
+
 /**
  * Acts as the base for all exchanges that exists.
  *
@@ -30,6 +32,13 @@ public interface BaseExchange extends AutoCloseable {
      * @since 3.6.0
      */
     Context context();
+
+    /**
+     * Get the {@link UUID} of the exchange.
+     *
+     * @return The {@link UUID} of the exchange.
+     */
+    UUID id();
 
     /**
      * Gets the {@link ProtocolVersion} of the exchange.

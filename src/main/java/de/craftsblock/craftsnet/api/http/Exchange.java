@@ -7,6 +7,8 @@ import de.craftsblock.craftsnet.api.utils.ProtocolVersion;
 import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.NotNull;
 
+import java.util.UUID;
+
 /**
  * Represents the exchange of data between the client (request) and the server (response).
  * This record holds both the request and response objects for handling HTTP communication.
@@ -23,7 +25,8 @@ import org.jetbrains.annotations.NotNull;
  * @since 1.0.0-SNAPSHOT
  */
 public record Exchange(@NotNull Context context, @NotNull ProtocolVersion protocolVersion,
-                       @NotNull Request request, @NotNull Response response, @NotNull Session session) implements BaseExchange {
+                       @NotNull Request request, @NotNull Response response, @NotNull Session session,
+                       @NotNull UUID id) implements BaseExchange {
 
     /**
      * @param context         The {@link Context} object containing temporary data for the exchange.
@@ -35,6 +38,16 @@ public record Exchange(@NotNull Context context, @NotNull ProtocolVersion protoc
     public Exchange {
         request.setExchange(this);
         response.setExchange(this);
+    }
+
+    /**
+     * {@inheritDoc}
+     *
+     * @return {@inheritDoc}
+     */
+    @Override
+    public UUID id() {
+        return null;
     }
 
     /**

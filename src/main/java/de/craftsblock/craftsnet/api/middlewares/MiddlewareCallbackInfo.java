@@ -1,33 +1,37 @@
 package de.craftsblock.craftsnet.api.middlewares;
 
+import de.craftsblock.craftscore.event.Cancellable;
+
 /**
  * The {@link MiddlewareCallbackInfo} is used to pass information between the different
- * {@link Middleware middlewares}. It can further more also affect the further behaviour
+ * {@link Middleware middlewares}. It can further more also affect the further behavior
  * of the invoker after the invocation of the {@link Middleware middlewares}.
  *
  * @author Philipp Maywald
  * @author CraftsBlock
  * @since 3.4.0-SNAPSHOT
  */
-public class MiddlewareCallbackInfo {
+public class MiddlewareCallbackInfo implements Cancellable {
 
     private String cancelReason;
     private boolean cancelled = false;
 
     /**
-     * Sets the cancelled flag for the callback, indicating whether the callback is cancelled or not.
+     * Sets the canceled flag for the callback, indicating whether the callback is canceled or not.
      *
      * @param cancelled {@code true} to cancel the callback, {@code false} to allow processing.
      */
+    @Override
     public void setCancelled(boolean cancelled) {
         this.cancelled = cancelled;
     }
 
     /**
-     * Checks if the callback has been cancelled.
+     * Checks if the callback has been canceled.
      *
-     * @return {@code true} if the callback is cancelled, {@code false} otherwise.
+     * @return {@code true} if the callback is canceled, {@code false} otherwise.
      */
+    @Override
     public boolean isCancelled() {
         return cancelled;
     }

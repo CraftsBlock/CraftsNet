@@ -63,7 +63,6 @@ public class CraftsNet {
      * The current version of CraftsNet.
      */
     public static final String inlineAbleVersion = "4.0.0-beta4";
-    private static final org.slf4j.Logger log = LoggerFactory.getLogger(CraftsNet.class);
 
     private static CraftsNet instance;
 

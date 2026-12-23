@@ -152,10 +152,11 @@ public class WebHandler implements HttpHandler {
                 return;
             }
 
+            UUID requestId = UUID.randomUUID();
             Response response = new Response(this.craftsNet, streamEncoder.get(), httpExchange, httpMethod);
             try (Request request = new Request(this.craftsNet, httpExchange, headers, url, ip, connectingIp, domain, httpMethod, maxBodySize);
                  Session session = craftsNet.getSessionCache().getOrNew(SessionInfo.extractSession(request));
-                 Exchange exchange = new Exchange(new Context(), protocolVersion, request, response, session)) {
+                 Exchange exchange = new Exchange(new Context(), protocolVersion, request, response, session, requestId)) {
                 exchange.session().setExchange(exchange);
 
                 PreRequestEvent event = new PreRequestEvent(exchange);
@@ -167,7 +168,7 @@ public class WebHandler implements HttpHandler {
                 Map.Entry<Boolean, Boolean> result = handle(exchange);
                 craftsNet.getListenerRegistry().call(new PostRequestEvent(exchange, result.getKey(), result.getValue()));
             } catch (Throwable t) {
-                handleThrowable(response, url, httpMethod, t);
+                handleThrowable(response, requestId, url, httpMethod, t);
             } finally {
                 response.close();
             }
@@ -213,12 +214,13 @@ public class WebHandler implements HttpHandler {
      * Handles a {@link Throwable}.
      *
      * @param response   The {@link Response} in which context the throwable was thrown.
+     * @param id         The request id.
      * @param url        The url of the request.
      * @param httpMethod The {@link HttpMethod} of the request.
      * @param t          The {@link Throwable} that has been caught.
      * @since 3.7.1
      */
-    private void handleThrowable(Response response, String url, HttpMethod httpMethod, Throwable t) {
+    private void handleThrowable(Response response, UUID id, String url, HttpMethod httpMethod, Throwable t) {
         BiConsumer<String, Integer> responder = (message, code) -> {
             if (!response.headersSent()) {
                 response.setStatus(code);
@@ -237,11 +239,16 @@ public class WebHandler implements HttpHandler {
 
         Long errorID;
         if (craftsNet.getErrorFileCreator() != null) {
-            errorID = craftsNet.getErrorFileCreator().create(t, this.scheme.getName(), url);
-            logger.error("Error: %s", t, errorID);
+            errorID = craftsNet.getErrorFileCreator().create(
+                    t,
+                    this.scheme.getName(),
+                    url,
+                    Map.of("Request-ID", id.toString())
+            );
+            logger.error("Error in request %s (Identifier: %s)", t, id, errorID);
         } else {
             errorID = null;
-            logger.error(t);
+            logger.error("Error in request %s", t, id);
         }
 
         responder.accept(

@@ -62,12 +62,26 @@ public class ErrorFileCreator {
      * @return The error log identifier.
      */
     public long create(Throwable throwable, String protocol, String path) {
-        Map<String, String> additional = new LinkedHashMap<>();
+        return create(throwable, protocol, path, Map.of());
+    }
 
-        additional.put("Protocol", protocol);
-        additional.put("Path", path);
+    /**
+     * Creates an error log containing the given exception.
+     *
+     * @param throwable  The throwable to log.
+     * @param protocol   The associated protocol.
+     * @param path       The associated path.
+     * @param additional Additional information.
+     * @return The error log identifier.
+     */
+    public long create(Throwable throwable, String protocol, String path, Map<String, String> additional) {
+        Map<String, String> merged = new LinkedHashMap<>();
 
-        return create(throwable, additional);
+        merged.put("Protocol", protocol);
+        merged.put("Path", path);
+        merged.putAll(additional);
+
+        return create(throwable, merged);
     }
 
     /**

@@ -7,6 +7,8 @@ import de.craftsblock.craftsnet.api.utils.ProtocolVersion;
 import de.craftsblock.craftsnet.api.websocket.annotations.Socket;
 import org.jetbrains.annotations.NotNull;
 
+import java.util.UUID;
+
 /**
  * The SocketExchange record represents an exchange object that provides a way to interact
  * with the WebSocket server and client within the context of a WebSocket connection.
@@ -20,7 +22,8 @@ import org.jetbrains.annotations.NotNull;
  * @since 2.1.1-SNAPSHOT
  */
 public record SocketExchange(@NotNull Context context, @NotNull ProtocolVersion protocolVersion,
-                             @NotNull WebSocketServer server, @NotNull WebSocketClient client) implements BaseExchange {
+                             @NotNull WebSocketServer server, @NotNull WebSocketClient client,
+                             @NotNull UUID id) implements BaseExchange {
 
     /**
      * @param context         The {@link Context} object containing temporary data for the exchange.

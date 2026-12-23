@@ -43,8 +43,9 @@ public record AddonMeta(String name, String mainClass, String description, List<
             throw new IllegalStateException("The addon json config is null!");
 
         final Json json = configuration.json();
-        if (!json.contains("name"))
+        if (!json.contains("name")) {
             throw new IllegalStateException("Addon file %s does not contain a name!".formatted(configuration.path()));
+        }
 
         List<String> authors = new ArrayList<>();
         addMultiple(authors, json, "author");

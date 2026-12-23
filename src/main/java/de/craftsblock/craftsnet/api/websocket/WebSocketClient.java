@@ -2,6 +2,7 @@ package de.craftsblock.craftsnet.api.websocket;
 
 import com.sun.net.httpserver.Headers;
 import de.craftsblock.craftscore.buffer.BufferUtil;
+import de.craftsblock.craftscore.event.Cancellable;
 import de.craftsblock.craftscore.json.Json;
 import de.craftsblock.craftscore.utils.Utils;
 import de.craftsblock.craftsnet.CraftsNet;
@@ -201,7 +202,7 @@ public class WebSocketClient implements Runnable, RequireAble {
                     : 0;
             this.protocolVersion = new ProtocolVersion(this.scheme, secWebsocketVersion, 0);
 
-            this.exchange = new SocketExchange(new Context(), this.protocolVersion, this.server, this);
+            this.exchange = new SocketExchange(new Context(), this.protocolVersion, this.server, this, UUID.randomUUID());
 
             if (!"websocket".equalsIgnoreCase(headers.getFirst("Upgrade"))) {
                 disconnectHttp(HttpStatus.ClientError.UPGRADE_REQUIRED);
@@ -252,13 +253,7 @@ public class WebSocketClient implements Runnable, RequireAble {
 
             ClientConnectEvent event = new ClientConnectEvent(exchange);
             craftsNet.getListenerRegistry().call(event);
-
-            if (event.isCancelled()) {
-                String rawCancelReason = event.getCancelReason();
-                String cancelReason = rawCancelReason == null || rawCancelReason.isBlank() ? "Aborted" : rawCancelReason;
-
-                logger.debug(MESSAGE_TRIED_CONNECTING_ERROR, ip, path, cancelReason.toUpperCase());
-                closeInternally(ClosureCode.NORMAL, cancelReason, true);
+            if (preCloseCancelled(event, event.getCancelReason())) {
                 return;
             }
 
@@ -266,12 +261,7 @@ public class WebSocketClient implements Runnable, RequireAble {
                     (info, middleware) -> middleware.handleConnect(info, exchange)
             );
 
-            if (callbackInfo.isCancelled()) {
-                String rawCancelReason = callbackInfo.getCancelReason();
-                String cancelReason = rawCancelReason == null || rawCancelReason.isBlank() ? "Aborted" : rawCancelReason;
-
-                logger.debug(MESSAGE_TRIED_CONNECTING_ERROR, ip, path, cancelReason.toUpperCase());
-                closeInternally(ClosureCode.NORMAL, cancelReason, true);
+            if (preCloseCancelled(callbackInfo, callbackInfo.getCancelReason())) {
                 return;
             }
 
@@ -308,10 +298,28 @@ public class WebSocketClient implements Runnable, RequireAble {
                 logger.error("EOF: No more data can be read from the input streams!", t);
                 return;
             }
-            createErrorLog(t);
+            createErrorLog(t, this.exchange.id());
         } finally {
             disconnect();
         }
+    }
+
+    /**
+     * Check if the connection should be pre closed and close if it should be closed.
+     *
+     * @param cancellable     The {@link Cancellable} to check.
+     * @param rawCancelReason The cancel reason if available.
+     * @return {@code true} when canceled, {@code false} otherwise.
+     */
+    private boolean preCloseCancelled(Cancellable cancellable, String rawCancelReason) {
+        if (cancellable.isCancelled()) {
+            String cancelReason = rawCancelReason == null || rawCancelReason.isBlank() ? "Aborted" : rawCancelReason;
+
+            logger.debug(MESSAGE_TRIED_CONNECTING_ERROR, ip, path, cancelReason.toUpperCase());
+            closeInternally(ClosureCode.NORMAL, cancelReason, true);
+            return true;
+        }
+        return false;
     }
 
     /**
@@ -590,17 +598,24 @@ public class WebSocketClient implements Runnable, RequireAble {
      *
      * @param t the throwable which has been thrown
      */
-    private void createErrorLog(Throwable t) {
+    private void createErrorLog(Throwable t, UUID id) {
         Json message = Json.empty().set(
                 "error.message", "An unexpected exception happened whilst processing your message!"
         );
 
         if (craftsNet.getErrorFileCreator() != null) {
-            long errorID = craftsNet.getErrorFileCreator().create(t, this.scheme.getName(), path == null ? "" : path);
-            logger.error("Error: %s", t, errorID);
+            long errorID = craftsNet.getErrorFileCreator().create(
+                    t,
+                    this.scheme.getName(),
+                    path == null ? "" : path,
+                    Map.of(
+                            "Client-ID", this.exchange.id().toString()
+                    )
+            );
+            logger.error("Error in client %s (Identifier: %s)", t, id, errorID);
             message.set("error.identifier", errorID);
         } else {
-            logger.error(t);
+            logger.error("Error in client %s", t, id);
         }
 
         if (isConnected() && isActive()) {

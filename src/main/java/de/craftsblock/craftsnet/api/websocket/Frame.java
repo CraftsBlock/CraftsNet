@@ -15,10 +15,7 @@ import java.nio.ByteBuffer;
 import java.nio.charset.StandardCharsets;
 import java.security.NoSuchAlgorithmException;
 import java.security.SecureRandom;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collection;
-import java.util.List;
+import java.util.*;
 
 /**
  * Represents a WebSocket frame that contains control information and payload data.
@@ -47,6 +44,8 @@ public class Frame implements RequireAble {
 
     private static final SecureRandom SECURE_RANDOM = new SecureRandom();
 
+    private final UUID id;
+
     private Opcode opcode;
     private byte[] data;
     private BufferUtil bufferUtil;
@@ -71,6 +70,8 @@ public class Frame implements RequireAble {
      * @param data   the payload data of the frame. This array should not be null and contains the actual message data.
      */
     public Frame(boolean fin, boolean rsv1, boolean rsv2, boolean rsv3, boolean masked, @NotNull Opcode opcode, byte @NotNull [] data) {
+        this.id = UUID.randomUUID();
+
         this.fin = fin;
         this.rsv1 = rsv1;
         this.rsv2 = rsv2;
@@ -102,6 +103,15 @@ public class Frame implements RequireAble {
                 Opcode.fromByte((byte) (frame[0] & 0x0F)),
                 data
         );
+    }
+
+    /**
+     * Returns the message id.
+     *
+     * @return The message id.
+     */
+    public UUID getId() {
+        return this.id;
     }
 
     /**
