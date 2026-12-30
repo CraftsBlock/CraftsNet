@@ -9,17 +9,29 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.HashSet;
 import java.util.List;
+import java.util.Locale;
 
 public class HeaderFilter extends ValueFilter<HttpExchange, HashSet<String>> {
 
     protected HeaderFilter(@NotNull List<String> value) {
-        super(new HashSet<>(value));
+        super(new HashSet<>(
+                value.stream()
+                        .map(header -> header.toLowerCase(Locale.ROOT))
+                        .toList()
+        ));
     }
 
     @Override
     public @Nullable Object filter(@NotNull HttpExchange exchange, @NotNull FilterChain<HttpExchange> chain) {
         final Request request = exchange.request();
-        if (request.getHeaders().keySet().containsAll(getValue())) {
+        final boolean matches = request.getHeaders()
+                .keySet()
+                .stream()
+                .map(header -> header.toLowerCase(Locale.ROOT))
+                .collect(HashSet::new, HashSet::add, HashSet::addAll)
+                .containsAll(getValue());
+
+        if (matches) {
             return chain.nextFilter(exchange);
         }
 
@@ -27,7 +39,7 @@ public class HeaderFilter extends ValueFilter<HttpExchange, HashSet<String>> {
     }
 
     public static @NotNull HeaderFilter of(@NotNull String @NotNull ... headers) {
-        return new HeaderFilter(List.of(headers));
+        return of(List.of(headers));
     }
 
     public static @NotNull HeaderFilter of(@NotNull List<String> headers) {
